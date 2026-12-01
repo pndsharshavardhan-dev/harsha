@@ -1,6 +1,6 @@
 {
   "appId": "com.yourstudio.lastcircle",
   "appName": "Last Circle",
-  "webDir": "www",
-  "backgroundColor": "#0b120d"
+  "webDir": "dist",
+  "backgroundColor": "#0a1013"
 }
