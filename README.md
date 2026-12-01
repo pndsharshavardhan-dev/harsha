@@ -1,34 +1,24 @@
-# Last Circle — Android release workspace
+# The Game — Android prototype
 
-This archive contains an offline, single-player arena survival game: one human player, 15 simulated opponents, four weapon types, pickups, and a shrinking zone. It is not an online multiplayer battle royale and has no accounts, server, ads, analytics, or purchases.
+The Game is an original mobile battle-royale practice prototype. It has a landscape home lobby, TPP/FPP camera selection, Solo/Duo/Squad practice modes, three operator looks, six weapons, touch movement/aim/fire/reload, AI opponents, pickups, and a shrinking storm. Progress is stored locally on the device.
 
-## What changed
+This build is offline and uses AI opponents. It does not include online matchmaking, real-player servers, accounts, ads, billing, or a Play Store release. The quick APK build is unsigned debug software for device testing.
 
-- Added a touch-friendly reload button and a pause/resume flow.
-- Added a Play package setup using Capacitor 8, whose Android target SDK support is API 36.
-- Added draft store listing copy, a privacy policy draft, monetization guidance, and a release checklist under `release/`.
+## Build
 
-## Build the Android project
+Requirements: Node.js 22+, Java 21, and Android SDK 36.
 
-Requirements: Node.js 22+, Android Studio 2025.2.1 or later, Android SDK 36, and Java 21 recommended by the Capacitor 8 migration guidance.
+1. Install dependencies with `npm install`.
+2. Run `npm run setup` to build the web game, create the Android project, generate app icons, and lock the Android activity to landscape.
+3. Open the generated Android project in Android Studio and test on real phones.
+4. Before Play release, set a package name owned by the publisher, create a secure upload key, add privacy/data-safety disclosures, complete content rating and age-target declarations, test monetization, and build a signed AAB.
 
-1. Choose an app ID you control, then replace the placeholder `com.yourstudio.lastcircle` in `capacitor.config.json`. Set the same ID in Play Console before creating the app; changing it after publication means creating a different app.
-2. Install dependencies with `npm install`.
-3. Generate the native Android project and icons with `npm run setup`.
-4. Open it with `npm run open`, sync Gradle, and run it on multiple Android devices. Check touch controls, safe areas, pause/resume, rotations, performance, audio behavior, and offline startup.
-5. For Play, create and securely back up your own upload key, set a unique increasing `versionCode`, and build a signed Android App Bundle (AAB) from Android Studio.
+## Project files
 
-The ZIP did not include an `android/` directory, Gradle wrapper, lockfile, or generated AAB. Those are created/checked during the build steps above; this workspace does not contain a signed release build.
+- `src/` — 3D game runtime and responsive UI styles.
+- `release/` — store copy, policy notes, test plan, and release checklist.
+- `www/` — preserved first prototype source and privacy text.
+- `public/` — privacy page copied into the Android web bundle.
 
-## Release documents
-
-- `release/store-listing.md` — draft Play listing and marketing positioning.
-- `release/privacy-policy-draft.md` — policy text to complete, host publicly, and link in the app and Play Console.
-- `release/monetization.md` — realistic monetization options and required implementation work.
-- `release/play-release-checklist.md` — current policy and submission steps.
-- `release/player-test-plan.md` — device test steps and Play closed-test guidance.
-- `release/closed-test-invite-draft.md` — invitation text you can send to your own testers.
-- `.github/workflows/android-debug.yml` — builds an unsigned debug APK in GitHub Actions and saves it as an artifact after you upload this folder to a GitHub repository and enable Actions.
-
-All declarations, ratings, rights checks, and the final privacy disclosures must match the actual shipped build and your developer account. The drafts are not legal advice or a guarantee of approval, users, or revenue.
+The prototype uses original artwork made from simple 3D shapes. It is a foundation for iteration, not a finished commercial game. Do not advertise it as a live online multiplayer game or claim guaranteed income.
 
