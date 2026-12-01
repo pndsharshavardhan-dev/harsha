@@ -1,5 +1,5 @@
 {
-  "name": "last-circle-strike-team",
+  "name": "the-game-android",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -20,3 +20,4 @@
     "vite": "^7.2.2"
   }
 }
+
