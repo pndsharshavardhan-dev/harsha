@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: android-debug-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -44,10 +48,10 @@ jobs:
         run: |
           tag=android-debug-latest
           apk=android/app/build/outputs/apk/debug/app-debug.apk
-          notes="Installable debug test APK. Not a Google Play release. Built from commit ${GITHUB_SHA}."
+          notes="Installable 3D debug practice APK. Offline bots only; not a Google Play release. Built from commit ${GITHUB_SHA}."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "$apk" --clobber
-            gh release edit "$tag" --title "Last Circle Android debug build" --notes "$notes" --prerelease
+            gh release edit "$tag" --title "Last Circle 3D Android debug build" --notes "$notes" --prerelease
           else
-            gh release create "$tag" "$apk" --title "Last Circle Android debug build" --notes "$notes" --prerelease
+            gh release create "$tag" "$apk" --title "Last Circle 3D Android debug build" --notes "$notes" --prerelease
           fi
