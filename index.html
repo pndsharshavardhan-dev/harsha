@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#0a1013" />
+    <title>Last Circle: Strike Team</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <header class="topbar"><div class="brand"><span class="brand-mark">LC</span><span>LAST CIRCLE <small>STRIKE TEAM</small></span></div><button class="icon-button" id="settings-open" aria-label="Settings">⚙</button></header>
+      <section class="screen lobby" id="lobby">
+        <div class="hero"><div class="eyebrow"><i></i> SEASON ZERO · TRAINING GROUNDS</div><h1>DROP IN.<br><em>STAY ALIVE.</em></h1><p>Survive the storm. Build your loadout. Become the last team standing.</p></div>
+        <div class="lobby-panel">
+          <div class="panel-head"><div><span class="eyebrow">QUICK MATCH</span><h2>Choose your operation</h2></div><span class="ping"><i></i> PRACTICE</span></div>
+          <div class="mode-grid" id="modes"><button class="mode selected" data-mode="Solo"><b>01</b><span>SOLO</span><small>Every operator for themselves</small></button><button class="mode" data-mode="Duo"><b>02</b><span>DUO</span><small>Partner up with a bot ally</small></button><button class="mode" data-mode="Squad"><b>04</b><span>SQUAD</span><small>Lead a four-person team</small></button></div>
+          <div class="loadout-row"><div><span class="eyebrow">OPERATOR</span><div class="choice" id="operator-choice"><button data-op="Vanguard" class="active">VANGUARD</button><button data-op="Ranger">RANGER</button><button data-op="Phantom">PHANTOM</button></div></div><div><span class="eyebrow">CAMERA</span><div class="choice" id="camera-choice"><button data-camera="TPP" class="active">TPP</button><button data-camera="FPP">FPP</button></div></div></div>
+          <div class="loadout-row weapon-row"><div><span class="eyebrow">STARTING WEAPON · ALL UNLOCKED</span><div class="weapon-select" id="weapon-choice"><button class="active" data-weapon="RIFLE">RIFLE</button><button data-weapon="SMG">SMG</button><button data-weapon="SHOTGUN">SHOTGUN</button><button data-weapon="SNIPER">SNIPER</button><button data-weapon="LMG">LMG</button><button data-weapon="PISTOL">PISTOL</button></div></div></div>
+          <button class="primary" id="drop">DEPLOY <span>→</span></button>
+          <div class="notice">Offline practice match against AI operators. Online matchmaking and purchases are not enabled.</div>
+        </div>
+        <div class="lobby-footer"><span>TACTICAL TRAINING · ISLAND 01</span><a href="/privacy.html">PRIVACY</a></div>
+      </section>
+      <section class="screen settings hidden" id="settings"><div class="settings-card"><div class="panel-head"><div><span class="eyebrow">FIELD CONFIGURATION</span><h2>Settings</h2></div><button class="icon-button" id="settings-close">×</button></div><label>Look sensitivity <input id="sensitivity" type="range" min="0.5" max="2" step="0.1" value="1"><span id="sens-value">1.0×</span></label><label>Graphics quality <select id="quality"><option value="high">High</option><option value="balanced">Balanced</option><option value="low">Battery saver</option></select></label><label class="toggle-row">Haptics <input type="checkbox" id="haptics" checked></label><p class="notice">Settings save on this device. Practice controls: left thumb moves, right thumb looks, fire button shoots, reload button reloads.</p></div></section>
+      <section class="hud hidden" id="hud"><div class="hud-top"><div class="stat"><small>ALIVE</small><b id="alive">16</b></div><div class="storm" id="storm">STORM SHRINKS IN <b>02:30</b></div><div class="stat"><small>KILLS</small><b id="kills">0</b></div></div><div class="hud-bottom"><div class="health"><span>HP</span><div><i id="health-fill"></i></div><b id="health-num">100</b></div><div class="weapon-label"><b id="weapon-name">RIFLE</b><span id="ammo">30 / 30</span></div><button id="reload" class="action-button">RELOAD</button></div><div class="touch-controls"><div class="stick" id="move-stick"><i></i></div><div class="aim-stick" id="aim-stick"><i></i></div><button id="fire" class="fire-button">FIRE</button></div></section>
+      <section class="screen result hidden" id="result"><span class="eyebrow" id="result-kicker">OPERATION COMPLETE</span><h1 id="result-title">ELIMINATED</h1><p id="result-copy">You placed #8</p><div class="result-actions"><button class="secondary" id="lobby-button">RETURN TO LOBBY</button><button class="primary" id="again">PLAY AGAIN →</button></div></section>
+      <div class="toast hidden" id="toast"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
