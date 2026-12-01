@@ -1,6 +1,6 @@
 # The Game — Android prototype
 
-The Game is an original mobile battle-royale practice prototype. It has a landscape home lobby, TPP/FPP camera selection, Solo/Duo/Squad practice modes, three operator looks, six weapons, touch movement/aim/fire/reload, AI opponents, pickups, and a shrinking storm. Progress is stored locally on the device.
+The Game is an original mobile battle-royale practice prototype. It has a landscape home lobby with a front-facing 3D operator preview, TPP/FPP camera selection, Solo/Duo/Squad practice modes, three operator looks, six weapons, touch movement/aim/fire/reload, animated AI opponents, pickups, a textured training island, and a shrinking storm. Original procedural background music and generated sound effects have separate volume controls. Progress is stored locally on the device.
 
 This build is offline and uses AI opponents. It does not include online matchmaking, real-player servers, accounts, ads, billing, or a Play Store release. The quick APK build is unsigned debug software for device testing.
 
@@ -15,10 +15,11 @@ Requirements: Node.js 22+, Java 21, and Android SDK 36.
 
 ## Project files
 
-- `src/` — 3D game runtime and responsive UI styles.
+- `src/` — 3D game runtime, character motion, and responsive UI styles.
+- `assets/` — original app icon artwork and Android icon source files.
 - `release/` — store copy, policy notes, test plan, and release checklist.
 - `www/` — preserved first prototype source and privacy text.
 - `public/` — privacy page copied into the Android web bundle.
 
-The prototype uses original artwork made from simple 3D shapes. It is a foundation for iteration, not a finished commercial game. Do not advertise it as a live online multiplayer game or claim guaranteed income.
+The prototype uses original code-built 3D characters and environments, with an original icon and synthesized music. It is a foundation for iteration, not a finished commercial game. Do not advertise it as a live online multiplayer game or claim guaranteed income.
 
