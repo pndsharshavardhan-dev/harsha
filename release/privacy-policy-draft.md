@@ -1,4 +1,4 @@
-# Privacy Policy — Last Circle
+# Privacy Policy — The Game
 
 **Draft for the current offline prototype.** Replace the bracketed developer contact details, verify every statement against the final build and its libraries, and publish this text at a stable public HTTPS URL. Add an in-app link to that URL or include the complete policy text in the app before submitting.
 
@@ -20,3 +20,4 @@ The game depicts cartoon-style weapon combat. The final age rating and target-au
 ## Changes and contact
 
 If data practices change, update this policy, the in-app disclosure, and the Google Play Data safety form before distributing the changed build. For privacy questions, contact [privacy contact].
+
