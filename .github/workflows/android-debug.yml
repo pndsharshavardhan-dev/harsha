@@ -39,7 +39,7 @@ jobs:
       - name: Save debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: last-circle-debug-apk
+          name: the-game-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
       - name: Publish direct APK download
@@ -51,7 +51,7 @@ jobs:
           notes="Installable 3D debug practice APK. Offline bots only; not a Google Play release. Built from commit ${GITHUB_SHA}."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "$apk" --clobber
-            gh release edit "$tag" --title "Last Circle 3D Android debug build" --notes "$notes" --prerelease
+            gh release edit "$tag" --title "The Game 3D Android debug build" --notes "$notes" --prerelease
           else
-            gh release create "$tag" "$apk" --title "Last Circle 3D Android debug build" --notes "$notes" --prerelease
+            gh release create "$tag" "$apk" --title "The Game 3D Android debug build" --notes "$notes" --prerelease
           fi
